@@ -1,2 +1,34 @@
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>$[title]</title>
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0e0c">
+<meta name="author" content="Nift Studio">
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/png" href="@path('public/favicon.png')">
+<link rel="alternate icon" href="@path('public/favicon.ico')" sizes="any">
+<link rel="apple-touch-icon" href="@path('public/apple-touch-icon.png')">
+<link rel="stylesheet" href="@path('public/assets/css/style.css')">
+@if(name == '/'){
+<meta name="description" content="Nift Studio helps organisations migrate, optimise and maintain large-scale, content-rich websites while preserving existing design, URLs, backend systems and teams.">
+<link rel="canonical" href="https://studio.nift.dev/">
+}
+else if(name == 'services/'){
+<meta name="description" content="Consultation, feasibility assessment, experimental migrations, production migrations, ongoing maintenance and engineering handover for large, content-rich websites.">
+<link rel="canonical" href="https://studio.nift.dev/services/">
+}
+else if(name == 'research/'){
+<meta name="description" content="Independent Nift Labs migration experiments across museums, archives, academic repositories and documentation sites, with verified measurements and stated limits.">
+<link rel="canonical" href="https://studio.nift.dev/research/">
+}
+else if(name == 'about/'){
+<meta name="description" content="Nift Studio is an independent engineering practice in Tasmania, led by Nicholas Ham, creator of Nift, an open-source website generator for efficient, large-scale publication.">
+<link rel="canonical" href="https://studio.nift.dev/about/">
+}
+else if(name == 'contact/'){
+<meta name="description" content="Discuss a large website that could be easier to build, deploy or maintain. Initial consultations with Nift Studio are free and without obligation.">
+<link rel="canonical" href="https://studio.nift.dev/contact/">
+}
+<meta property="og:site_name" content="Nift Studio">
+<meta property="og:type" content="website">
+<meta property="og:title" content="$[title]">

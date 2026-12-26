@@ -1,6 +1,6 @@
 {
   "name": "/",
-  "title": "index",
+  "title": "Nift Studio - Large websites. Smaller infrastructure.",
   "template": "templates/template.html",
   "content": "content/index.html",
   "output": "public/index.html",
@@ -16,12 +16,26 @@
   "dependencies": [
     "content/index.html",
     "templates/head.html",
+    "templates/partials/cta.html",
+    "templates/partials/footer.html",
+    "templates/partials/header.html",
     "templates/template.html"
   ],
-  "reqs": [],
+  "reqs": [
+    "public/about/index.html",
+    "public/apple-touch-icon.png",
+    "public/assets/css/style.css",
+    "public/assets/images/nift-studio-logo.webp",
+    "public/contact/index.html",
+    "public/favicon.ico",
+    "public/favicon.png",
+    "public/index.html",
+    "public/research/index.html",
+    "public/services/index.html"
+  ],
   "dependency-hashes": {
   },
-  "absent": ["templates/templates/head.html"],
+  "absent": ["content/templates/partials/cta.html", "templates/templates/head.html", "templates/templates/partials/footer.html", "templates/templates/partials/header.html"],
   "site-unknown-values": 0,
   "sidecar-state": {"version":1,"platform":"posix-lexical-v1","present":false,"bytes-hex":"","declaration-indices":[]}
 }

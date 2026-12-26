@@ -1,0 +1,184 @@
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow"><a href="@path('/')">Nift Studio</a> / Migration Research</p>
+    <h1>Evidence before<br><em>promises.</em></h1>
+    <p class="lede">Large-scale migration claims should be inspectable. These curated Nift Labs experiments show what we have tested, what we measured and where the limits are.</p>
+    <p class="evidence-disclaimer"><strong>Independent experimental migrations.</strong> They are not client engagements, partnerships or endorsements.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="reading-title">
+  <div class="wrap split">
+    <div class="section-intro">
+      <p class="eyebrow">How to read this evidence</p>
+      <h2 id="reading-title">Measurements with boundaries.</h2>
+    </div>
+    <div class="prose">
+      <ul class="marker-list">
+        <li>Every example below is an independent Nift Labs experiment, not a paid client engagement, partnership or endorsement.</li>
+        <li>Measurements were taken on campaign-owned infrastructure. They are not production traffic measurements or capacity guarantees for the referenced organisation.</li>
+        <li>Full pipeline timings are distinguished from Nift-only generation, targeted builds and page-serving benchmarks.</li>
+        <li>Experimental corpora may be pinned public snapshots rather than complete live production websites.</li>
+        <li>Figures were checked against the latest published reports in December 2026. Follow the report links for methodology, qualifications and raw evidence.</li>
+        <li>Organisations are named as research subjects only; no third-party logos or implied affiliation are used.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="studies-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Selected experiments / 01–07</p>
+      <h2 id="studies-title">Public corpora, independently migrated.</h2>
+      <p class="section-lede">A curated selection from Nift Labs. Each entry summarises the scope and a small number of verified findings; the full reports contain the complete measurements and caveats.</p>
+    </div>
+
+    <article class="study" aria-labelledby="study-smithsonian">
+      <div class="study-head">
+        <p class="eyebrow">01 / Smithsonian Institution</p>
+        <h2 id="study-smithsonian">Smithsonian Open Access</h2>
+        <p class="study-meta">17,356,747 unique records · 52 contributing units · CC0 metadata · Nift v4.21.0</p>
+      </div>
+      <div class="study-body">
+        <p><strong>Scope.</strong> Two independent migrations of a pinned 48.8 GB public EDAN metadata snapshot: a faithful human-oriented catalogue and a compact agent-oriented publication. Metadata only; no media binaries were downloaded, stored or hotlinked. The Smithsonian’s live search, APIs and museum websites were not reproduced or load-tested.</p>
+        <p class="eyebrow">Verified findings</p>
+        <ul class="marker-list">
+          <li>A targeted single-record rebuild took <strong>305 ms</strong> in the faithful migration and <strong>205 ms</strong> in the agent migration, without rebuilding the 17.36 million-record catalogue.</li>
+          <li>Full publication took <strong>2.54 h faithful / 2.27 h agent</strong>; a second optimisation round measured <strong>1.81 h</strong> for the agent full build. At this scale, full builds are a filesystem and wall-clock exercise, not a sub-second one.</li>
+          <li>Sharded search indexing cut the full agent search build from <strong>2,935 s to 740 s</strong> and reduced search source by roughly <strong>84%</strong> (42.5 GB to 6.7 GB).</li>
+        </ul>
+        <p class="study-note"><strong>Qualifications.</strong> Full-agent build time and memory targets were not all met in the optimisation round. Counts describe the public metadata snapshot, not total Smithsonian holdings. No Smithsonian contact or endorsement.</p>
+        <a class="text-link" href="https://lab.nift.dev/sites/smithsonian/">Read the full Smithsonian report<span class="arrow" aria-hidden="true">&nbsp;↗</span></a>
+      </div>
+    </article>
+
+    <article class="study" aria-labelledby="study-nhm">
+      <div class="study-head">
+        <p class="eyebrow">02 / Natural History Museum, London</p>
+        <h2 id="study-nhm">Natural History Museum Data Portal</h2>
+        <p class="study-meta">7,204,791 collection records · CKAN 2.9.9.3 · Nift v4.21.0</p>
+      </div>
+      <div class="study-body">
+        <p><strong>Scope.</strong> Two complete migrations of a pinned public snapshot covering specimens, index lots and artefacts: 7,204,791 collection objects across three datasets. Metadata and rights statements were preserved; no media binaries were included. Private and live upstream services were not reproduced, and no live upstream timings are claimed.</p>
+        <p class="eyebrow">Verified findings</p>
+        <ul class="marker-list">
+          <li>Complete single-record publication (record change, Go preparation, Nift rendering, search update and published output) measured <strong>186 ms agent / 238 ms faithful</strong> median on 7.2-million-page projects.</li>
+          <li>Contiguous batches took <strong>234 ms / 258 ms</strong> for 10 records, <strong>389 ms / 422 ms</strong> for 100 records and <strong>1.61 s / 1.79 s</strong> for 1,000 records (agent / faithful).</li>
+          <li>A paired same-host v4.20.0 ten-record complete pipeline took <strong>14.3 s</strong> in the agent migration, so the v4.21.0 result is about <strong>61.2× faster</strong> on that comparison.</li>
+        </ul>
+        <p class="study-note"><strong>Qualifications.</strong> Additions and deletions still expose the fallback boundary at <strong>40.4 s / 61.8 s</strong> and <strong>79.7 s / 121.8 s</strong> median (agent / faithful). Timings are single-host measurements with shared-CPU and I/O variance. No Natural History Museum contact or endorsement.</p>
+        <a class="text-link" href="https://lab.nift.dev/sites/naturalhistorymuseum/">Read the full Natural History Museum report<span class="arrow" aria-hidden="true">&nbsp;↗</span></a>
+      </div>
+    </article>
+
+    <article class="study" aria-labelledby="study-museumsvic">
+      <div class="study-head">
+        <p class="eyebrow">03 / Museums Victoria</p>
+        <h2 id="study-museumsvic">Museums Victoria Collections</h2>
+        <p class="study-meta">1,438,209 records · NancyFX / RavenDB / EMu · Nift v4.18.0 baseline, v4.19.0 update</p>
+      </div>
+      <div class="study-body">
+        <p><strong>Scope.</strong> Two complete migrations of a pinned public API snapshot: a rich faithful catalogue and a compact agent-oriented source, with pre-generated record pages, an isolated SQLite FTS5 search service and real change-set updates. The upstream NancyFX / RavenDB / EMu application was inspected but was not runnable here. Metadata only; no media binaries.</p>
+        <p class="eyebrow">Verified findings</p>
+        <ul class="marker-list">
+          <li>The v4.19.0 final agent build measured <strong>373.13 s / 865 MiB</strong> full build and <strong>4.89 s</strong> steady warm no-op at 394 MiB, down from 541.37 s / 1,407 MiB and 7.55 s in the v4.18.0 baseline cohort.</li>
+          <li>The v4.19.0 metadata update reduced derived build state from roughly <strong>5.9 GiB across 1.44 million files</strong> to <strong>397 MB in 8 files</strong>.</li>
+          <li>Both migrations verified the full <strong>1,438,209-record</strong> route surface with zero media binaries; local keep-alive search measurements reached roughly <strong>4,000 requests/second</strong>.</li>
+        </ul>
+        <p class="study-note"><strong>Qualifications.</strong> No upstream dynamic timing is claimed. The search service is a small single-host demonstration, not a production search tier. Some aggressive performance targets were missed. No Museums Victoria contact or endorsement.</p>
+        <a class="text-link" href="https://lab.nift.dev/sites/museumsvic/">Read the full Museums Victoria report<span class="arrow" aria-hidden="true">&nbsp;↗</span></a>
+      </div>
+    </article>
+
+    <article class="study" aria-labelledby="study-fitzwilliam">
+      <div class="study-head">
+        <p class="eyebrow">04 / Fitzwilliam Museum</p>
+        <h2 id="study-fitzwilliam">Fitzwilliam Museum collection</h2>
+        <p class="study-meta">684,443 routes · Laravel 9 / PHP 8.1 · Nift v4.18.0</p>
+      </div>
+      <div class="study-body">
+        <p><strong>Scope.</strong> A public collection dataset published twice with Nift, in faithful and agent-oriented forms, then performance-engineered with a native Go preparation stage, optional-content sources, compact incremental page-state caches and a Nift hierarchy-invalidation fix. Images, thumbnails, IIIF tiles and private CMS/search services were not reproduced.</p>
+        <p class="eyebrow">Verified findings</p>
+        <ul class="marker-list">
+          <li>On a fresh four-vCPU host with official Nift v4.18.0, full rendering took <strong>143.6 s faithful / 152.3 s agent</strong> across 684,443 routes; steady warm no-op fell from about 67 s to <strong>1.91 s / 1.96 s</strong> at roughly 272 / 270 MiB peak RSS.</li>
+          <li>All <strong>684,443 routes</strong> and 13,696 deterministic raw markers verified with zero errors in both migrations; desktop and mobile browser checks recorded zero remote requests and zero horizontal overflow.</li>
+          <li>In the bounded same-host serving comparison, nginx-served pre-generated pages reached <strong>50,224 / 51,522 req/s</strong> on the mixed workload versus 369 req/s for uncached Laravel and 941 req/s for warm full-page-cached Laravel.</li>
+        </ul>
+        <p class="study-note"><strong>Qualifications.</strong> Full-build times vary substantially with host and filesystem writeback state (range 87.7–169.6 s faithful across host/writeback states). Serving figures are a local bounded comparison, not production traffic. Some aggressive targets remain open. No Fitzwilliam Museum contact or endorsement.</p>
+        <a class="text-link" href="https://lab.nift.dev/sites/fitzwilliam/">Read the full Fitzwilliam report<span class="arrow" aria-hidden="true">&nbsp;↗</span></a>
+      </div>
+    </article>
+
+    <article class="study" aria-labelledby="study-artic">
+      <div class="study-head">
+        <p class="eyebrow">05 / Art Institute of Chicago</p>
+        <h2 id="study-artic">Art Institute of Chicago collection</h2>
+        <p class="study-meta">166,512 routes · Laravel / Twill · Nift v4.18.0, v4.19.0 metadata update</p>
+      </div>
+      <div class="study-body">
+        <p><strong>Scope.</strong> One public API inventory, migrated twice. The faithful migration retains the museum’s compiled frontend assets and visual language; the agent-oriented migration is a deliberately lean source model with hand-authored CSS and compact templates. Both render the same 166,512 canonical routes, redirects and rewrites; image slots are placeholders and private Twill/editorial services are not invented.</p>
+        <p class="eyebrow">Verified findings</p>
+        <ul class="marker-list">
+          <li>On the faithful catalogue, the v4.19.0 final metadata update measured <strong>148.94 s / 306 MiB</strong> full render and <strong>1.63 s / 153 MiB</strong> warm no-op; derived metadata fell to <strong>108.6 MB in 9 files</strong> instead of 505.2 MB in 166,520 files.</li>
+          <li>Both migrations produced the same canonical route set: <strong>0 parity misses</strong> across 166,445 raw-dataset checks, and 0 missing content markers across 260 Laravel fixtures.</li>
+          <li>In a bounded local serving comparison, faithful and agent pre-generated output reached roughly <strong>50,000 req/s</strong> on artwork detail pages with 3 ms p99, versus 15.5 req/s for cached Laravel in the same setup.</li>
+        </ul>
+        <p class="study-note"><strong>Qualifications.</strong> Serving numbers are single-host, workload-specific and not production artic.edu latency. The faithful surface retains upstream assets while the agent source is a different visual execution, not a pixel clone. Editorial blocks, forms, ticketing, tours and live search facets are outside the public dataset. No Art Institute contact or endorsement.</p>
+        <a class="text-link" href="https://lab.nift.dev/sites/artic/">Read the full Art Institute of Chicago report<span class="arrow" aria-hidden="true">&nbsp;↗</span></a>
+      </div>
+    </article>
+
+    <article class="study" aria-labelledby="study-acl">
+      <div class="study-head">
+        <p class="eyebrow">06 / ACL Anthology</p>
+        <h2 id="study-acl">ACL Anthology</h2>
+        <p class="study-meta">300,278 routes · Hugo · Nift v4.20.0</p>
+      </div>
+      <div class="study-body">
+        <p><strong>Scope.</strong> A third optimisation campaign on a pinned ACL Anthology revision, retaining the authoritative XML/JSON source and publishing flat pre-generated pages, citation bundles and search indexes. Correctness was verified across routes, authors, citations and incremental edit scenarios. Interactive widgets were deliberately simplified and require maintainer review.</p>
+        <p class="eyebrow">Verified findings</p>
+        <ul class="marker-list">
+          <li>Complete authoritative publication took <strong>3m29s–3m36s</strong> on a 16 GiB Sydney Linode, about <strong>14–15× faster</strong> than the historical swap-backed Hugo complete site (51m09s). Nift generation alone took <strong>35.5–35.7 s fresh</strong> at roughly 350 MiB RSS.</li>
+          <li>Final route verification found <strong>0 missing of 300,278 expected routes</strong> and 0 missing author IDs; title, abstract, author, volume, add/remove, 10/100-paper and template/stylesheet incremental scenarios all verified.</li>
+          <li>Core single-paper edits completed in <strong>4.3–5.8 s</strong>; deferred citation-bundle edits took 3.8–4.0 s before finalisation, and the no-op median was about <strong>0.97 s</strong>.</li>
+        </ul>
+        <p class="study-note"><strong>Qualifications.</strong> Full authoritative preparation RSS remains <strong>1.26 GiB</strong>, above its 1 GiB target. Nift’s <code>modified</code> incremental mode can miss same-second edits; hybrid/hash modes catch them but cost more. The report recommends a staged pilot, not immediate wholesale replacement. No ACL Anthology or ACL contact or endorsement.</p>
+        <a class="text-link" href="https://lab.nift.dev/sites/acl-anthology/">Read the full ACL Anthology report<span class="arrow" aria-hidden="true">&nbsp;↗</span></a>
+      </div>
+    </article>
+
+    <article class="study" aria-labelledby="study-openai">
+      <div class="study-head">
+        <p class="eyebrow">07 / OpenAI Agents SDK documentation</p>
+        <h2 id="study-openai">TypeScript and Python documentation</h2>
+        <p class="study-meta">5,153 and 1,173 routes · Astro Starlight + TypeDoc / MkDocs Material + mkdocstrings · Nift v4.20.0</p>
+      </div>
+      <div class="study-body">
+        <p><strong>Scope.</strong> Two independent, source-driven documentation migrations, each published in faithful and agent-oriented variants across four locales. Authored Markdown/MDX and the pinned SDK source remain authoritative; TypeDoc and Griffe extraction are retained. No upstream HTML is consumed by normal builds, and no OpenAI employee or maintainer was contacted.</p>
+        <p class="eyebrow">Verified findings</p>
+        <ul class="marker-list">
+          <li>Warm full publication fell from <strong>231.53 s to 5.75 s</strong> for TypeScript (40.3×) and from <strong>261.61 s to 2.52 s</strong> for Python (103.8×). Sampled process-tree RSS fell from <strong>3,334.5 MiB to 72.9 MiB</strong> and from <strong>627.3 MiB to 45.4 MiB</strong>.</li>
+          <li>Route parity was exact: <strong>5,153/5,153</strong> TypeScript routes and <strong>1,173/1,173</strong> Python routes, with 0 missing/extra routes and 0 broken internal targets or anchors. API checks covered 1,246 TypeScript symbol pages with 0 unresolved entries and 3,102 Python symbols with 0 missing or extra.</li>
+          <li>No-change builds took <strong>1.45 s / 0.45 s</strong> and single-guide edits <strong>3.24 s / 1.26 s</strong> (TypeScript / Python), making ordinary documentation iteration substantially quicker than full rebuilds.</li>
+        </ul>
+        <p class="study-note"><strong>Qualifications.</strong> TypeScript declaration emit and TypeDoc remain the dominant cold and API-change cost; Nift’s development workflow is full-page live reload, not framework HMR. The presentation is intentionally distinct, not pixel or Material parity, and this is not official OpenAI work or an endorsement. No benchmark rerun was performed for the recent cache-hardening changes.</p>
+        <div class="study-links">
+          <a class="text-link" href="https://lab.nift.dev/sites/openai-agents-js/">Read the TypeScript report<span class="arrow" aria-hidden="true">&nbsp;↗</span></a>
+          <a class="text-link" href="https://lab.nift.dev/sites/openai-agents-python/">Read the Python report<span class="arrow" aria-hidden="true">&nbsp;↗</span></a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section lab-banner" aria-labelledby="lab-title">
+  <div class="wrap">
+    <p class="eyebrow">More evidence</p>
+    <h2 id="lab-title">Every experiment, method and raw measurement.</h2>
+    <p>Nift Labs also includes build-system benchmarks, runtime studies and additional migration experiments including Cloudflare Docs, Docker Docs, Deno Docs, AI SDK, Temporal and Agora. Each report states its own measurement boundary.</p>
+    <a class="btn" href="https://lab.nift.dev">Explore Nift Labs <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+
+@input('templates/partials/cta.html')

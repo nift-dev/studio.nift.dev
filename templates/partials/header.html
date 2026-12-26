@@ -1,0 +1,14 @@
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="@path('/')" aria-label="Nift Studio home">
+      <img class="brand-logo" src="@path('public/assets/images/nift-studio-logo.webp')" width="1093" height="215" alt="Nift Studio">
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+@if(name == '/'){<a href="@path('/')" aria-current="page">Home</a>} else {<a href="@path('/')">Home</a>}
+@if(name == 'services/'){<a href="@path('services/')" aria-current="page">Services</a>} else {<a href="@path('services/')">Services</a>}
+@if(name == 'research/'){<a href="@path('research/')" aria-current="page">Migration Research</a>} else {<a href="@path('research/')">Migration Research</a>}
+@if(name == 'about/'){<a href="@path('about/')" aria-current="page">About</a>} else {<a href="@path('about/')">About</a>}
+@if(name == 'contact/'){<a href="@path('contact/')" aria-current="page">Contact</a>} else {<a href="@path('contact/')">Contact</a>}
+    </nav>
+  </div>
+</header>

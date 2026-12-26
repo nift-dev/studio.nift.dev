@@ -2,7 +2,27 @@
   "tracked": [
     {
       "name": "/",
-      "title": "index",
+      "title": "Nift Studio - Large websites. Smaller infrastructure.",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "services/",
+      "title": "Services - Nift Studio",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "research/",
+      "title": "Migration Research - Nift Studio",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "about/",
+      "title": "About - Nift Studio",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "contact/",
+      "title": "Contact - Nift Studio",
       "template": "templates/template.html"
     }
   ]
