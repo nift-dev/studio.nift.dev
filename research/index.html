@@ -159,9 +159,9 @@
         <ul class="marker-list">
           <li>On the faithful catalogue, the v4.19.0 final metadata update measured <strong>148.94 s / 306 MiB</strong> full render and <strong>1.63 s / 153 MiB</strong> warm no-op; derived metadata fell to <strong>108.6 MB in 9 files</strong> instead of 505.2 MB in 166,520 files.</li>
           <li>Both migrations produced the same canonical route set: <strong>0 parity misses</strong> across 166,445 raw-dataset checks, and 0 missing content markers across 260 Laravel fixtures.</li>
-          <li>In a bounded local serving comparison, faithful and agent pre-generated output reached roughly <strong>50,000 req/s</strong> on artwork detail pages with 3 ms p99, versus <strong>15.5 req/s</strong> for warm-cached Laravel and <strong>2.7 req/s</strong> uncached in the same setup.</li>
+          <li>In a bounded local serving comparison, faithful and agent pre-generated output reached roughly <strong>50,000 req/s</strong> on artwork detail pages with 3 ms p99, versus <strong>15.5 req/s</strong> for Laravel with API caching enabled and <strong>2.7 req/s</strong> with API caching disabled in the same setup.</li>
         </ul>
-        <p class="study-note"><strong>Qualifications.</strong> Serving numbers are single-host, workload-specific and not production artic.edu latency. The faithful surface retains upstream assets while the agent source is a different visual execution, not a pixel clone. Editorial blocks, forms, ticketing, tours and live search facets are outside the public dataset. No Art Institute contact or endorsement.</p>
+        <p class="study-note"><strong>Qualifications.</strong> Serving numbers are single-host, workload-specific and not production artic.edu latency. Cached Laravel measurements use the experiment’s API cache, not full-page caching. The faithful surface retains upstream assets while the agent source is a different visual execution, not a pixel clone. Editorial blocks, forms, ticketing, tours and live search facets are outside the public dataset. No Art Institute contact or endorsement.</p>
         <a class="text-link" href="https://lab.nift.dev/sites/artic/">Read the full Art Institute of Chicago report<span class="arrow" aria-hidden="true">&nbsp;↗</span></a>
       </div>
     </article>
