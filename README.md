@@ -27,6 +27,7 @@ nift status
 - `content/` - page content for `/`, `services/`, `research/`, `about/` and `contact/`.
 - `.nift/tracked.json` - tracked pages and titles.
 - `public/assets/css/style.css` - the complete site stylesheet.
+- `public/assets/js/site.js` - small progressive enhancement for the contact page.
 - `public/assets/images/nift-logo.webp` - supplied Nift rabbit artwork.
 - `public/assets/images/nift-studio-logo.webp` - transparent NIFT STUDIO lockup used in the header and footer.
 - `public/favicon.png` - supplied Nift Studio favicon artwork (do not modify).
@@ -35,7 +36,11 @@ nift status
 - `public/CNAME` - publication domain.
 
 The site has no frontend frameworks, no third-party dependencies, no external fonts,
-no analytics and no JavaScript.
+no analytics and no tracking. All core content and contact links work without
+JavaScript. `public/assets/js/site.js` progressively enhances the contact page by
+showing a copy-email button and preparing a ready-to-send email from the enquiry
+form. If JavaScript is unavailable, the email link and the form's `mailto:` action
+continue to work.
 
 ## Branding
 
@@ -46,27 +51,52 @@ no analytics and no JavaScript.
 - Links with arrows use a non-breaking space inside a `.arrow` span or an inline-flex
   button, so the arrow stays with the final word without causing mobile overflow.
 
-## Configuring the business email address
+## Contact page and enquiry mechanism
 
-There is intentionally no contact form and no published business email address yet.
-The contact page uses an explicit development placeholder until the address is provisioned.
+The approved business address is `studio@nift.dev`. It is kept in
+`templates/partials/contact-address.html` for the contact page and repeated in the
+footer and contact copy. Keep visible addresses and `mailto:` targets identical.
+Do not use a personal email address.
 
-When the approved address is ready:
+The contact page offers three immediate routes: email, the enquiry form and a
+request for a free 30-minute introductory call. The form fields are name, email,
+organisation, existing website, topic and message, with only name, email and message
+required. There are no mailing list sign-ups, budget fields or account registration.
 
-1. Open `templates/partials/contact-address.html`.
-2. Replace the development placeholder paragraph with the approved address:
+### How the enquiry form works
 
-   ```html
-   <p><a href="mailto:APPROVED_ADDRESS">APPROVED_ADDRESS</a></p>
-   ```
+The site is static and is published to GitHub Pages, so there is no server-side
+endpoint. The form is intentionally dependency-free and privacy-preserving:
 
-3. Update the email configuration comment above it.
-4. Keep the visible address and `mailto:` target identical.
-5. Do not use a personal email address.
-6. Run `nift build --all` and check the contact page.
+1. The browser validates required fields and input types.
+2. `site.js` prevents a bot-style submission via a hidden honeypot field and builds a
+   `mailto:studio@nift.dev` link containing the subject, sender details and message.
+3. The visitor's own email app opens with the message ready to review and send.
 
-The placeholder also appears on the contact page only, so the change is contained to
-one partial.
+Nothing is stored by the website, no enquiry data passes through a third-party
+service and no credentials are required. The trade-off is that server-side
+validation, server-enforced rate limiting and server-side spam protection are not
+present in this static implementation. Those controls would require a form backend
+or serverless endpoint.
+
+### Adding a server-side handler later
+
+If server-side validation, rate limiting and spam protection are required, obtain
+approval before adding any external service, account, credentials or DNS change.
+A minimal handler would need an approved provider or endpoint, a verified sending
+domain and a privacy note. When approved:
+
+1. Update the form `action` and `method` to the approved endpoint and remove the
+   `mailto:` action.
+2. Update `public/assets/js/site.js` to submit by `fetch` and show the returned
+   success or failure state, keeping the existing status region accessible.
+3. Enforce required fields, length limits, spam checks and rate limiting on the
+   server, and never silently subscribe enquirers to a mailing list.
+4. Re-test validation, error recovery, delivery, privacy and accessibility.
+
+Calendar booking is not integrated. The introductory call link opens an email to
+`studio@nift.dev` with an introductory-call subject; do not replace it with a
+non-functional booking button or add a paid booking service without approval.
 
 ## Publication
 

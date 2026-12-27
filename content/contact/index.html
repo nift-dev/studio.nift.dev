@@ -1,32 +1,94 @@
-<section class="page-hero">
+<section class="page-hero contact-hero">
   <div class="wrap">
     <p class="eyebrow"><a href="@path('/')">Nift Studio</a> / Contact</p>
-    <h1>Responsible for a large website that takes too long to build, publish or maintain?</h1>
-    <p class="lede">Let’s discuss whether there’s a better approach.</p>
+    <h1>Let’s talk about<br><em>your website.</em></h1>
+    <p class="lede">Whether you’re exploring a migration, building a new website or looking for ongoing technical support, we’d love to hear from you. You don’t need a detailed technical specification to get started.</p>
     <p class="evidence-disclaimer">Initial consultations are free and without obligation.</p>
+
+    <ul class="contact-options" aria-label="Ways to contact Nift Studio">
+      <li class="contact-option contact-option-primary">
+        <p class="eyebrow">01 / Email</p>
+        <h2>Send us an email</h2>
+        <p>Direct communication, without filling out a form. Select the address or copy it.</p>
+@input('templates/partials/contact-address.html')
+      </li>
+      <li class="contact-option">
+        <p class="eyebrow">02 / Enquiry form</p>
+        <h2>Send an enquiry</h2>
+        <p>Use the short form to tell us what you need. It opens a ready-to-send email in your email app.</p>
+        <a class="btn btn-secondary" href="#enquiry">Send an enquiry <span aria-hidden="true">↓</span></a>
+      </li>
+      <li class="contact-option">
+        <p class="eyebrow">03 / Introductory call</p>
+        <h2>Arrange an introductory call</h2>
+        <p>A free 30-minute discussion about your website, current challenges and whether Nift Studio could help.</p>
+        <a class="btn btn-secondary" href="mailto:studio@nift.dev?subject=Introductory%20call">Request an introductory call <span aria-hidden="true">→</span></a>
+      </li>
+    </ul>
+    <p class="small-note contact-options-note">All three options go directly to studio@nift.dev. Your details are used only to reply to your enquiry, and you will not be added to a mailing list.</p>
   </div>
 </section>
 
-<section class="section" aria-labelledby="contact-title">
+<section class="section" id="enquiry" aria-labelledby="enquiry-title">
   <div class="wrap contact-grid">
     <div>
-      <p class="eyebrow">Start here</p>
-      <h2 id="contact-title">Tell us about the website.</h2>
-      <div class="prose">
-        <p>Useful information to include:</p>
-        <ul class="marker-list">
-          <li>The website URL.</li>
-          <li>The existing technology stack, if known.</li>
-          <li>Approximate website size, such as page or record count.</li>
-          <li>The current publishing or infrastructure challenges.</li>
-          <li>What you want to improve or preserve.</li>
-        </ul>
-        <p>There is no need for a formal brief. A link and a short description are enough to begin.</p>
-      </div>
+      <p class="eyebrow">Send an enquiry</p>
+      <h2 id="enquiry-title">Tell us what you need.</h2>
+      <p class="lede">A few lines are enough. There is no account to create, no budget estimate and no technical brief required.</p>
+      <form class="enquiry-form" action="mailto:studio@nift.dev" method="post" enctype="text/plain" aria-labelledby="enquiry-title" data-enquiry-form>
+        <div class="field-row">
+          <div class="field">
+            <label for="enquiry-name">Name <span class="field-note">Required</span></label>
+            <input id="enquiry-name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="enquiry-email">Email address <span class="field-note">Required</span></label>
+            <input id="enquiry-email" name="email" type="email" autocomplete="email" required>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="enquiry-organisation">Organisation <span class="field-note">Optional</span></label>
+            <input id="enquiry-organisation" name="organisation" type="text" autocomplete="organization">
+          </div>
+          <div class="field">
+            <label for="enquiry-website">Existing website <span class="field-note">Optional</span></label>
+            <input id="enquiry-website" name="website" type="text" inputmode="url" autocomplete="url" placeholder="https://">
+          </div>
+        </div>
+        <div class="field">
+          <label for="enquiry-topic">What can we help you with? <span class="field-note">Optional</span></label>
+          <select id="enquiry-topic" name="topic">
+            <option value="">Select if relevant</option>
+            <option value="Website migration">Website migration</option>
+            <option value="New website development">New website development</option>
+            <option value="Ongoing website maintenance">Ongoing website maintenance</option>
+            <option value="Performance and infrastructure optimisation">Performance and infrastructure optimisation</option>
+            <option value="Agent-friendly website workflows">Agent-friendly website workflows</option>
+            <option value="Other / not sure yet">Other / not sure yet</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="enquiry-message">Message <span class="field-note">Required</span></label>
+          <textarea id="enquiry-message" name="message" rows="6" aria-describedby="enquiry-message-hint" required></textarea>
+          <p class="field-hint" id="enquiry-message-hint">A short description of your website and what you would like to improve is plenty.</p>
+        </div>
+        <div class="hp-field" aria-hidden="true">
+          <label for="enquiry-hp">Leave this field blank</label>
+          <input id="enquiry-hp" name="hp" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <div class="form-actions">
+          <button class="btn" type="submit">Send enquiry <span aria-hidden="true">→</span></button>
+          <p class="form-privacy">This form prepares an email in your own email app and sends it directly to <a href="mailto:studio@nift.dev">studio@nift.dev</a>. Nothing is stored on this website and you are not added to a mailing list.</p>
+        </div>
+        <p class="form-status" data-form-status role="status" aria-live="polite"></p>
+      </form>
     </div>
-    <aside class="contact-panel" aria-labelledby="email-title">
-      <p class="eyebrow" id="email-title">Contact details</p>
-@input('templates/partials/contact-address.html')
+    <aside class="contact-panel" aria-labelledby="next-title">
+      <div class="contact-fact">
+        <p class="eyebrow" id="next-title">What happens next</p>
+        <p>Nicholas will reply to discuss your website and whether a preliminary feasibility review, scoped pilot migration or another approach makes sense. If you would prefer a call, mention a few times that suit.</p>
+      </div>
       <div class="contact-fact">
         <p class="eyebrow">You’ll work directly with</p>
         <p><strong>Nicholas Ham</strong><br>Founder and creator of Nift<br>Tasmania, Australia</p>
@@ -36,24 +98,51 @@
         <p>Available for remote engagements internationally. Meeting times can be arranged across time zones.</p>
       </div>
       <div class="contact-fact">
-        <p class="eyebrow">What happens next</p>
-        <p>We will discuss the website and whether a preliminary feasibility review, scoped pilot migration or another approach makes sense.</p>
+        <p class="eyebrow">No obligation</p>
+        <p>Initial enquiries and consultations are free and without obligation. If Nift Studio is not the right fit, we will say so.</p>
       </div>
-      <p class="small-note">Email is the entry point. This website does not use a contact form and collects no personal information.</p>
     </aside>
   </div>
 </section>
 
-<section class="section" aria-labelledby="not-sure-title">
+<section class="section" aria-labelledby="helpful-title">
   <div class="wrap split">
     <div class="section-intro">
-      <p class="eyebrow">Not sure where to start?</p>
-      <h2 id="not-sure-title">Bring the awkward problem.</h2>
+      <p class="eyebrow">Helpful information</p>
+      <h2 id="helpful-title">Helpful information to include.</h2>
+      <p>If any of the following is readily available, it can help us understand your website sooner.</p>
     </div>
     <div class="prose">
-      <p>A site that takes too long to publish, a catalogue that is expensive to serve, a documentation build that keeps growing, or a migration that has stalled: those are all useful starting points. We would rather understand the real constraint than assume a particular technology is the answer.</p>
-      <p>If Nift Studio is not the right fit, we will say so.</p>
-      <p><a href="@path('services/')">Review the services<span class="arrow" aria-hidden="true">&nbsp;→</span></a> or <a href="@path('research/')">read the migration research<span class="arrow" aria-hidden="true">&nbsp;→</span></a> before getting in touch.</p>
+      <div class="note note-compact">
+        <p><strong>None of this is required for an initial enquiry.</strong> A short message is enough to begin. We can ask for anything else later if it is useful.</p>
+      </div>
+      <ul class="marker-list">
+        <li>Your existing website address.</li>
+        <li>Your current technology stack, if known.</li>
+        <li>Approximate website size, such as page or record count.</li>
+        <li>Any performance or maintenance challenges.</li>
+        <li>Desired functionality or project objectives.</li>
+      </ul>
+      <p>There is no need for a formal brief. A link and a short description are enough to start a conversation.</p>
     </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="trust-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Not sure where to start?</p>
+      <h2 id="trust-title">Bring the awkward problem.</h2>
+      <p class="section-lede">A site that takes too long to publish, a catalogue that is expensive to serve, a documentation build that keeps growing, or a migration that has stalled: those are all useful starting points. We would rather understand the real constraint than assume a particular technology is the answer. If Nift Studio is not the right fit, we will say so.</p>
+    </div>
+    <ul class="benefit-grid">
+      <li><h3>Reversible migration pilots</h3><p>Start with an agreed section of your website. We measure and verify it against the existing site, and you can stop or roll back without committing to a wider migration.</p></li>
+      <li><h3>Preservation first</h3><p>Existing content, URLs, branding and working systems are preserved where practical. Nift can sit alongside existing technology rather than replace everything.</p></li>
+      <li><h3>Verification before production</h3><p>Routes, content, links and functionality are checked before deployment, with staging and rollback procedures agreed in advance.</p></li>
+      <li><h3>Ongoing support if useful</h3><p>Maintenance retainers are available after a migration. Continuing with Nift Studio is optional and is not a technical requirement for keeping your website running.</p></li>
+      <li><h3>Transparent communication</h3><p>Scope, deliverables, assumptions, limitations and pricing are agreed in writing before commercial work begins. You work directly with the engineer doing the work.</p></li>
+      <li><h3>No obligation</h3><p>An initial enquiry or consultation costs nothing and commits you to nothing. There is no mailing list and no sales pressure.</p></li>
+    </ul>
+    <p class="archive-link"><a href="@path('services/')">Review the services<span class="arrow" aria-hidden="true">&nbsp;→</span></a> or <a href="@path('research/')">read the migration research<span class="arrow" aria-hidden="true">&nbsp;→</span></a> before getting in touch.</p>
   </div>
 </section>
