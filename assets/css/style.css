@@ -280,12 +280,25 @@ code {
   letter-spacing: 0.04em;
   text-decoration: none;
   text-transform: uppercase;
+  cursor: pointer;
   transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
 
 .btn:hover {
   border-color: var(--accent-soft);
   background: var(--accent-soft);
+  color: #081006;
+}
+
+.btn-secondary {
+  border-color: var(--line-strong);
+  background: transparent;
+  color: var(--text);
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent);
+  background: var(--accent);
   color: #081006;
 }
 
@@ -1014,9 +1027,127 @@ tbody td {
 
 /* Contact */
 
+.contact-hero {
+  padding: clamp(48px, 7vw, 84px) 0 clamp(44px, 6vw, 68px);
+}
+
+.contact-hero h1 {
+  max-width: 14ch;
+  margin: 20px 0 22px;
+  font-size: clamp(2.6rem, 5.2vw, 4.25rem);
+}
+
+.contact-hero .evidence-disclaimer {
+  margin-top: 16px;
+}
+
+.contact-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 30px;
+}
+
+.contact-option {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: clamp(18px, 2.4vw, 24px);
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.contact-option-primary {
+  border-color: var(--line-strong);
+  box-shadow: inset 0 2px 0 var(--accent);
+}
+
+.contact-option .eyebrow {
+  margin: 0;
+}
+
+.contact-option-primary .eyebrow {
+  color: var(--accent);
+}
+
+.contact-option h2 {
+  margin: 0;
+  font-size: clamp(1.25rem, 1.7vw, 1.55rem);
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+
+.contact-option p:not(.eyebrow):not(.small-note) {
+  margin: 0;
+  color: var(--soft);
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+
+.contact-option .btn {
+  width: 100%;
+  margin-top: auto;
+}
+
+.contact-options-note {
+  max-width: 80ch;
+  margin-top: 16px;
+}
+
+.contact-email {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.contact-email-address {
+  margin: 0;
+  font: 600 clamp(1rem, 1.5vw, 1.25rem)/1.3 var(--mono);
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+
+.contact-email-address a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.contact-email-address a:hover {
+  text-decoration-color: var(--accent);
+}
+
+.copy-btn {
+  padding: 8px 10px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--soft);
+  font: 11px/1.2 var(--mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.copy-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.copy-status {
+  min-height: 1.6em;
+  margin: 0;
+  color: var(--muted);
+  font: 11px/1.6 var(--mono);
+}
+
 .contact-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+  grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.75fr);
   gap: clamp(36px, 7vw, 96px);
   align-items: start;
 }
@@ -1042,26 +1173,121 @@ tbody td {
   color: var(--soft);
 }
 
-.contact-placeholder {
-  margin: 0;
-  padding: 14px 16px;
-  border: 1px dashed var(--line-strong);
-  color: var(--muted);
-  font: 12px/1.7 var(--mono);
-}
-
-.placeholder-tag {
-  display: block;
-  margin-bottom: 4px;
-  color: var(--accent);
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
 .contact-fact p:not(.eyebrow) {
   margin: 0;
   color: var(--soft);
+}
+
+.enquiry-form {
+  display: grid;
+  gap: 18px;
+  margin-top: 28px;
+  padding: clamp(20px, 3vw, 30px);
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.enquiry-form .field-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.field {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+
+.field label {
+  color: var(--text);
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.field-note {
+  display: inline-block;
+  margin-left: 6px;
+  color: var(--muted);
+  font: 10px/1.4 var(--mono);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 13px;
+  border: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.5 var(--sans);
+}
+
+.field textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible {
+  border-color: var(--accent);
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.field-hint {
+  margin: 0;
+  color: var(--muted);
+  font: 11px/1.6 var(--mono);
+}
+
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 20px;
+}
+
+.form-privacy {
+  flex: 1 1 280px;
+  margin: 0;
+  color: var(--muted);
+  font: 11px/1.7 var(--mono);
+}
+
+.form-privacy a {
+  color: var(--accent);
+}
+
+.form-status {
+  min-height: 1.6em;
+  margin: 0;
+  color: var(--accent-soft);
+  font: 11px/1.7 var(--mono);
+}
+
+.note + .marker-list {
+  margin-top: 24px;
 }
 
 /* CTA */
@@ -1108,6 +1334,20 @@ tbody td {
   max-width: 34ch;
   margin: 0;
   color: var(--muted);
+}
+
+.footer-brand .footer-email {
+  margin-top: 12px;
+}
+
+.footer-email a {
+  color: var(--accent);
+  font: 12px/1.6 var(--mono);
+  text-decoration: none;
+}
+
+.footer-email a:hover {
+  text-decoration: underline;
 }
 
 .footer-list {
@@ -1197,7 +1437,8 @@ tbody td {
   .benefit-grid,
   .preserve-grid,
   .ecosystem-list,
-  .footer-grid {
+  .footer-grid,
+  .contact-options {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -1232,6 +1473,14 @@ tbody td {
   }
 
   .hero-actions .btn {
+    width: 100%;
+  }
+
+  .enquiry-form .field-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .form-actions .btn {
     width: 100%;
   }
 
