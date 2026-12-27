@@ -75,17 +75,17 @@
       <div class="study-head">
         <p class="eyebrow">01 / Smithsonian Institution</p>
         <h2 id="study-smithsonian">Smithsonian Open Access</h2>
-        <p class="study-meta">17,356,747 unique records · 52 contributing units · CC0 metadata · Nift v4.21.0</p>
+        <p class="study-meta">17,356,747 unique records · 52 contributing units · CC0 metadata · Nift v4.22.0</p>
       </div>
       <div class="study-body">
         <p><strong>Scope.</strong> Two independent migrations of a pinned 48.8 GB public EDAN metadata snapshot: a faithful human-oriented catalogue and a compact agent-oriented publication. Metadata only; no media binaries were downloaded, stored or hotlinked. The Smithsonian’s live search, APIs and museum websites were not reproduced or load-tested.</p>
         <p class="eyebrow">Verified findings</p>
         <ul class="marker-list">
-          <li>A targeted single-record rebuild took <strong>305 ms</strong> in the faithful migration and <strong>205 ms</strong> in the agent migration, without rebuilding the 17.36 million-record catalogue.</li>
-          <li>Full publication took <strong>2.54 h faithful / 2.27 h agent</strong>; a second optimisation round measured <strong>1.81 h</strong> for the agent full build. At this scale, full builds are a filesystem and wall-clock exercise, not a sub-second one.</li>
-          <li>Sharded search indexing cut the full agent search build from <strong>2,935 s to 740 s</strong> and reduced search source by roughly <strong>84%</strong> (42.5 GB to 6.7 GB).</li>
+          <li><strong>17.36 million collection records</strong> published in both experimental migrations: 17,356,747 unique identifiers from 52 contributing units.</li>
+          <li>Native targeted page generation measured <strong>10 ms faithful / 28 ms agent</strong> on the complete project. This is individual targeted page generation, not complete publication including search, data preparation and deployment.</li>
+          <li>Full Nift generation measured <strong>90.7 minutes faithful / 97.4 minutes agent</strong> with Nift v4.22.0. Both complete migrations were published and passed verification (structural counts plus a content sample).</li>
         </ul>
-        <p class="study-note"><strong>Qualifications.</strong> Full-agent build time and memory targets were not all met in the optimisation round. Counts describe the public metadata snapshot, not total Smithsonian holdings. No Smithsonian contact or endorsement.</p>
+        <p class="study-note"><strong>Qualifications.</strong> Full-corpus additions, deletions and weekly snapshot reconciliation remain uncertified; a full-corpus add/delete workflow attempt triggered a registry mutation and a targeted base-page build exceeding ten minutes before being aborted and cleaned. Timings are single-host experimental measurements, not production guarantees. Counts describe the public metadata snapshot, not total Smithsonian holdings. No Smithsonian contact or endorsement.</p>
         <a class="text-link" href="https://lab.nift.dev/sites/smithsonian/">Read the full Smithsonian report<span class="arrow" aria-hidden="true">&nbsp;↗</span></a>
       </div>
     </article>

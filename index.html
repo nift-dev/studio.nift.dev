@@ -244,10 +244,10 @@
         <h3>Exceptional scale, measured with limits.</h3>
         <p>Two independent migrations of a pinned 48.8 GB public EDAN metadata snapshot. Metadata only; the Smithsonian’s live search, APIs and museum websites were not reproduced or load-tested. Counts describe the snapshot, not total Smithsonian holdings.</p>
         <ul class="marker-list">
-          <li>A targeted single-record rebuild took <strong>305 ms faithful / 205 ms agent</strong>, without rebuilding the 17.36 million-record catalogue.</li>
-          <li>Full publication took <strong>2.54 h faithful / 2.27 h agent</strong>; a second optimisation round measured <strong>1.81 h</strong> for the agent full build. At this scale, full builds are a filesystem and wall-clock exercise, not a sub-second one.</li>
+          <li>Native targeted page generation measured <strong>10 ms faithful / 28 ms agent</strong> on the complete 17.36-million-record projects. This is individual targeted page generation, not complete publication including search, data preparation and deployment.</li>
+          <li>Full Nift generation measured <strong>90.7 minutes faithful / 97.4 minutes agent</strong> with Nift v4.22.0. Both complete migrations were published and passed verification (structural counts plus a content sample).</li>
         </ul>
-        <p class="study-note"><strong>Qualification.</strong> Full-agent build time and memory targets were not all met in the optimisation round. No Smithsonian contact or endorsement.</p>
+        <p class="study-note"><strong>Qualification.</strong> Full-corpus additions, deletions and weekly snapshot reconciliation remain uncertified. Timings are experimental single-host measurements, not production guarantees. Counts describe the public metadata snapshot, not total Smithsonian holdings. No Smithsonian contact or endorsement.</p>
         <a class="text-link" href="https://lab.nift.dev/sites/smithsonian/">Read the Smithsonian report<span class="arrow" aria-hidden="true">&nbsp;↗</span></a>
       </article>
     </div>
