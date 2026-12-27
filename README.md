@@ -38,9 +38,8 @@ nift status
 The site has no frontend frameworks, no third-party dependencies, no external fonts,
 no analytics and no tracking. All core content and contact links work without
 JavaScript. `public/assets/js/site.js` progressively enhances the contact page by
-showing a copy-email button and preparing a ready-to-send email from the enquiry
-form. If JavaScript is unavailable, the email link and the form's `mailto:` action
-continue to work.
+preparing a ready-to-send email from the enquiry form. If JavaScript is unavailable,
+the email link and the form's `mailto:` action continue to work.
 
 ## Branding
 
@@ -69,8 +68,8 @@ The site is static and is published to GitHub Pages, so there is no server-side
 endpoint. The form is intentionally dependency-free and privacy-preserving:
 
 1. The browser validates required fields and input types.
-2. `site.js` prevents a bot-style submission via a hidden honeypot field and builds a
-   `mailto:studio@nift.dev` link containing the subject, sender details and message.
+2. `site.js` builds a `mailto:studio@nift.dev` link containing the subject, sender
+   details and message.
 3. The visitor's own email app opens with the message ready to review and send.
 
 Nothing is stored by the website, no enquiry data passes through a third-party
@@ -103,3 +102,7 @@ non-functional booking button or add a paid booking service without approval.
 The source project is published from the `stage` branch. The generated website in
 `public/` is published separately from its own `main` branch and served by GitHub
 Pages at `studio.nift.dev`. Do not publish changes without review and approval.
+
+The stylesheet and script links include a `?v=` query string to avoid stale GitHub
+Pages assets. Bump the version in `templates/head.html` or `templates/template.html`
+whenever `public/assets/css/style.css` or `public/assets/js/site.js` changes.
