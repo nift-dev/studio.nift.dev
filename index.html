@@ -253,13 +253,13 @@
       <article class="evidence-item">
         <p class="eyebrow">Natural History Museum, London · 7,204,791 records</p>
         <h3>Millisecond edits and recoverable publication at 7.2 million pages.</h3>
-        <p>Two independent migrations of a pinned public snapshot (7,204,807 tracked pages). Metadata only; media binaries and live upstream services were not reproduced or load-tested. This is an independent experiment, not an NHM commission or endorsement.</p>
+        <p>Two independent migrations of a pinned public snapshot (7,204,807 generated pages). Metadata only; media binaries and live upstream services were not reproduced or load-tested. This is an independent experiment, not an NHM commission or endorsement.</p>
         <ul class="marker-list">
-          <li>With Nift v4.24.0, targeted record builds returned to <strong>6.8 ms agent / 21.1 ms faithful</strong> at about 77 MiB RSS, and complete single-record publication took <strong>0.10 s</strong>.</li>
-          <li>Complete 7.2M-page VM builds took <strong>8.5 min agent / 16.8 min faithful</strong> on 8 dedicated vCPUs at <strong>3.99 / 7.39 GiB</strong> peak RSS; global settled no-op was <strong>1.77 s / 4.1 s</strong>.</li>
-          <li>Full-corpus 50% SIGTERM cancellation preserved completed pages and resumed exactly the remaining work with <strong>zero unnecessary rebuilds</strong> and identical sampled output hashes.</li>
+          <li>With Nift v4.24.0, targeted record builds returned to <strong>6.8 ms agent / 21.1 ms faithful</strong> at about 77 MiB RSS. Complete single-record publication took <strong>101 ms agent / 102 ms faithful</strong>, and global settled no-op was <strong>1.77 s / 4.11 s</strong>.</li>
+          <li>Fastest recorded full VM builds took <strong>8.5 min agent / 16.8 min faithful</strong> on different 8-dedicated-vCPU hosts (32 GiB EPYC 9845 / 16 GiB EPYC 7713), at <strong>3.99 / 7.39 GiB</strong> peak RSS. Those hosts differ, so the full-build times are not a controlled architectural comparison.</li>
+          <li>Full-corpus graceful SIGTERM cancellation preserved completed pages and resumed exactly the remaining work with <strong>zero unnecessary rebuilds</strong> and 118/118 identical sample hashes: agent at 50%, faithful at 10%, 50% and 90%. Faithful recovery peaked at 12.41 GiB and used existing swap on 16 GiB; a 32 GiB repeat completed with zero swap.</li>
         </ul>
-        <p class="study-note"><strong>Qualification.</strong> Memory reduction at 7.2M was about 8–11% rather than the 44% synthetic-fixture figure; recovery peak RSS (~6.1 GiB) exceeds a fresh build, and plans above 8 dedicated vCPUs remained account-limited. Timings are experimental single-host measurements, not production guarantees. No Natural History Museum contact or endorsement.</p>
+        <p class="study-note"><strong>Qualification.</strong> Memory reduction at 7.2 million pages was 10.5% agent / 7.6% faithful, not the ~44% synthetic-fixture result. Faithful recovery on 16 GiB used about 0.4-0.5 GiB of existing swap; 32 GiB is recommended for faithful recovery, while 16 GiB is borderline. A 7.2-million-page project needs about 14.4 million inodes, so the 160 GiB root disk was insufficient and a 1 TiB ext4 volume with 268 million inodes was used. Plans above 8 dedicated vCPUs remained account-limited. Timings are experimental single-host measurements, not production guarantees or claims of production traffic. No Natural History Museum contact, commission or endorsement.</p>
         <a class="text-link" href="https://lab.nift.dev/sites/naturalhistorymuseum/">Read the Natural History Museum report<span class="arrow" aria-hidden="true">&nbsp;↗</span></a>
       </article>
     </div>
