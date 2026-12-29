@@ -202,19 +202,17 @@
           <a class="text-link" href="https://lab.nift.dev/sites/openai-agents-python/">Read the Python report<span class="arrow" aria-hidden="true">&nbsp;↗</span></a>
         </div>
       </article>
-      <article class="evidence-item">
-              <p class="eyebrow">Smithsonian Institution · 17,359,996 records · Nift v4.24.0</p>
-              <h3>17 million pages, final correctness at scale.</h3>
-              <p>Two independent migrations of a pinned 48.8 GB public EDAN metadata snapshot (13,568 JSONL objects; 48,803,123,483 bytes). Metadata only; the Smithsonian’s live search, APIs and museum websites were not reproduced or load-tested. Counts describe the snapshot, not total Smithsonian holdings.</p>
-              <ul class="marker-list">
-                <li>The final audit corrected the headline to <strong>17,359,996 unique records</strong> (17,364,719 raw occurrences; 4,723 cross-bucket duplicates). The duplicate-canonicalisation defect that moved non-canonical NMAA copies and broke restoration/search unit state is fixed and covered by regression tests; there are zero raw unitCode/bucket mismatches.</li>
-                <li>On 8 dedicated vCPUs / 32 GiB, full generation took <strong>74.4 min faithful / 77.8 min agent</strong> at about 14.8 / 13.3 GiB peak RSS; a final 4-vCPU / 90-GiB agent rebuild took <strong>100.0 min</strong> at <strong>14.68 GiB</strong>. Targeted record builds are about <strong>51 ms / 10 MiB</strong>.</li>
-                <li>Full-corpus cancellation at 50% on both modes preserved all completed pages and resumed exactly the remainder with <strong>zero unnecessary rebuilds</strong>; full-corpus 10,000-record update/restore batches and 1,000-record add/delete/restore cycles passed output, search, hash and sitemap checks.</li>
-                <li>Controlled memory limits show a <strong>~31.4 GiB working set</strong>: 32 GiB or more settles at <strong>~31 s warm</strong>, while 16 GiB thrashes at <strong>439.6 s</strong>. Cold validation remains ~142-144 s at 32 GiB or more because ~18.4M metadata inputs still cost I/O and CPU; 90 GiB does not collapse validation to seconds.</li>
-              </ul>
-              <p class="study-note"><strong>Qualification.</strong> Full-corpus SIGTERM-to-exit took 94-99 s, not the sub-second 100k-subset latency; resumed builds peaked at 16.4-19.6 GiB, above fresh-build RSS. Restoration is content-exact, but post-maintenance builds retained a 2,000-op overlay and rebuilt 1,056 agent / 1,646 faithful aggregate pages once before settling at 57-61 s until compacted. The 16/32/64/90 GiB limit sweep used the agent project; broad search ranking remains out of scope. Timings are experimental single-host measurements, not production guarantees. Counts describe the public metadata snapshot, not total Smithsonian holdings. No Smithsonian contact or endorsement.</p>
-              <a class="text-link" href="https://lab.nift.dev/sites/smithsonian/">Read the Smithsonian report<span class="arrow" aria-hidden="true">&nbsp;↗</span></a>
-            </article>
+            <article class="evidence-item">
+        <p class="eyebrow">Smithsonian Institution · 17,359,996 unique records · Nift v4.24.0</p>
+        <h3>17 million records, experimental publication with exact restoration.</h3>
+        <p>Two independent experimental migrations of a pinned 48.8 GB public EDAN metadata snapshot (13,568 JSONL objects; 48,803,123,483 bytes). Metadata only; the Smithsonian’s live search, APIs and museum websites were not reproduced or load-tested. Counts describe the snapshot, not total Smithsonian holdings or current generated route counts.</p>
+        <ul class="marker-list">
+          <li>On eight dedicated vCPUs / 32 GiB, full generation took <strong>74.4 min faithful / 77.8 min agent</strong>; targeted record builds are about <strong>51 ms</strong> at ~10 MiB.</li>
+          <li>Complete-corpus <strong>10,000-record updates/restores</strong> and <strong>1,000-record add/delete/restore cycles</strong> verified on both migrations with exact output hashes and restored search and sitemap state. A 50% SIGTERM cancellation preserved completed pages and resumed exactly the remainder with <strong>zero unnecessary rebuilds</strong>.</li>
+        </ul>
+        <p class="study-note"><strong>Qualification.</strong> Two independent experimental migrations, not production deployments. 32 GiB is the demonstrated baseline for efficient full-corpus validation; 16 GiB is not recommended and 90 GiB gave no additional settled-validation gain. Memory limits and overlay-compaction/recovery caveats are detailed in the Lab report. Timings are single-host experimental measurements, not production guarantees. No Smithsonian contact or endorsement.</p>
+        <a class="text-link" href="https://lab.nift.dev/sites/smithsonian/">Read the Smithsonian report<span class="arrow" aria-hidden="true">&nbsp;↗</span></a>
+      </article>
       <article class="evidence-item">
         <p class="eyebrow">Natural History Museum, London · 7,204,791 records</p>
         <h3>Millisecond edits and recoverable publication at 7.2 million pages.</h3>
